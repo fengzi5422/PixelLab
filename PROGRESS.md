@@ -13,3 +13,7 @@
 | 工具链 | Windows，Git 2.54.0.windows.1，Python 3.13.13，npm 10.9.3 |
 
 Git Bash 在沙箱内启动失败，改在沙箱外运行 bash -n 复核成功。首轮浏览器输出见本机 out/browser.log，核心与复测日志见 out/core.log、out/stress.log。日志随 out/ 清理，不纳入版本控制。未执行移动端真机、文件协议下载或线上部署验收。
+
+## 2026-12-25 · GitHub 托管
+
+已将 main（首次推送 d3206ac）与 v2.0.0（6cc2876）推送至私有仓库 fengzi5422/PixelLab。通过 git ls-remote 核验分支与标签，默认分支为 main。此次仅更新交接记录，未修改产品或重跑功能测试。

@@ -1,6 +1,6 @@
 # 开发交接
 
-当前为本机 main 分支，未配置远程。上级目录的五个原件保留作校验依据。原版标签 v2.0.0 不含后加的开发工具。继续工作时打开本文件所在目录，先检查 git status -sb 和 git log -3 --oneline，再查 TASKS.md 与 PROGRESS.md。
+本机 main 跟踪私有仓库 [fengzi5422/PixelLab](https://github.com/fengzi5422/PixelLab) 的 origin/main。上级目录的五个原件保留作校验依据。原版标签 v2.0.0 不含后加的开发工具。继续工作时打开本文件所在目录，先检查 git status -sb 和 git log -3 --oneline，再查 TASKS.md 与 PROGRESS.md。
 
 ## 启动
 
