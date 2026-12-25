@@ -13,6 +13,9 @@ PUBLIC = ROOT / "dist"
 VERSION = (ROOT / "VERSION").read_text().strip()
 PREFIX = f"PixelLab-{VERSION}"
 DOCUMENTS = ["README.md", "LICENSE", "VERSION", "CONTRIBUTING.md", "CHANGELOG.md",
+             "AGENTS.md", "TASKS.md", "PROGRESS.md", "HANDOFF.md", "ARCHITECTURE.md",
+             "DECISIONS.md", ".gitattributes", "package.json", "package-lock.json",
+             "scripts/check-browser.cjs",
              "nginx.conf.example", "install.sh", ".gitignore",
              "docs/GUIDE.html", "docs/DEPLOY.md", "docs/FLOWS.md", "docs/FREQUENCY.md", "docs/VISION.md", "docs/GRAPHICS.md", "docs/COMPARISON.md", "docs/3D.md", "docs/LEARNING.md", "docs/TESTING.md", "scripts/release.py",
              "scripts/switch-release.sh", "tests/index.html", "tests/core.test.cjs",

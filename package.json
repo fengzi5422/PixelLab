@@ -1,0 +1,13 @@
+{
+  "name": "pixellab-workbench",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "python -m http.server 8080 --bind 127.0.0.1 --directory dist",
+    "test": "node --test tests/core.test.cjs",
+    "release": "python -X utf8 scripts/release.py",
+    "test:browser": "npm run release && node scripts/check-browser.cjs",
+    "test:stress": "npm run release && node scripts/check-browser.cjs --stress"
+  },
+  "devDependencies": { "playwright-core": "1.56.1" }
+}
