@@ -1,0 +1,15 @@
+server {
+    listen 80;
+    server_name PIXELLAB_HOST;
+    root /var/www/pixellab/current;
+    index index.html;
+    charset utf-8;
+    location / {
+        try_files $uri $uri/ =404;
+        add_header Cache-Control "no-cache";
+    }
+    location /assets/ {
+        add_header Cache-Control "no-cache";
+        try_files $uri =404;
+    }
+}

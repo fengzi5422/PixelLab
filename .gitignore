@@ -1,0 +1,14 @@
+out/
+*.log
+*.zip
+*.tgz
+*.pem
+*.key
+.env
+.env.*
+__pycache__/
+.venv/
+.DS_Store
+node_modules/
+.idea/
+.vscode/

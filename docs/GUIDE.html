@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>PixelLab 2.0 · 图像实验室使用手册</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.85 system-ui,-apple-system,"Microsoft YaHei",sans-serif;color:#24324b;background:#f4f7fc;--blue:#1f54d6;--rule:#dae2f0}
+body{margin:0}header{background:#102957;color:#fff}header>div,main,footer{max-width:1040px;margin:auto;padding:36px clamp(16px,4vw,48px)}
+header b{font-size:18px;display:flex;align-items:center;gap:14px}header b:before{content:"";width:21px;height:21px;background:#65ddfa;transform:rotate(30deg) skew(-25deg) scaleY(.8);box-shadow:4px 5px #3778fe,8px 10px #244fb6;margin:0 6px 10px}
+header span{font-weight:400;color:#b9cfff;font-size:14px}h1,h2,h3{line-height:1.4;letter-spacing:-.02em}
+h1{font-size:clamp(28px,5vw,44px);margin:26px 0 8px}header p{color:#d4e2ff;margin:0}
+main{display:grid;grid-template-columns:158px minmax(0,1fr);gap:38px;align-items:start}
+nav{position:sticky;top:16px;display:grid;gap:5px;font-size:15px}
+a{color:var(--blue);text-decoration:none}nav a{padding:6px 8px;border-radius:7px}a:hover,a:focus-visible{background:#dfebff;text-decoration:underline}
+article{background:white;border:1px solid var(--rule);padding:clamp(15px,4vw,38px);border-radius:16px}
+section+section{margin-top:32px;border-top:1px solid var(--rule);padding-top:28px}
+h2{margin:0 0 20px;font-size:23px;color:#132849}h2 small{font:600 14px ui-monospace,monospace;color:var(--blue);margin-right:12px}
+h3{font-size:18px;color:#183768;margin:20px 0 8px}p,ul,ol{margin:8px 0 14px}li+li{margin-top:8px}ul,ol{padding-left:1.6em}li::marker{font-weight:650;color:var(--blue)}
+aside,figure{background:#eff5ff;border-radius:10px;padding:14px 18px;margin:16px 0;color:#19396a}
+figure{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:#f5f7fc;font-size:14px;font-variant-numeric:tabular-nums}
+figure div{display:grid;gap:6px}figure span{display:grid;grid-template-columns:15px 1fr 28px;align-items:center;gap:5px}
+i{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--ink) var(--value),#e1e6f1 var(--value))}
+figure span:nth-child(2){--ink:#d2503d}figure span:nth-child(3){--ink:#168658}figure span:nth-child(4){--ink:#2d68d6}
+figcaption{grid-column:1/-1;font-size:14px;padding-top:10px;border-top:1px solid var(--rule)}
+code,kbd{font: .93em ui-monospace,monospace;background:#edf2fa;border-radius:4px;padding:2px 4px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{vertical-align:top;text-align:left;padding:9px 6px;border-bottom:1px solid var(--rule)}th{width:30%;color:#1d4279}
+footer{padding-top:0;color:#52668b;font-size:14px}
+@media(max-width:780px){main{display:block;padding-top:16px}nav{position:static;display:flex;gap:3px;flex-wrap:wrap;font-size:14px;margin-bottom:14px}nav a{padding:4px}h2{font-size:21px}}
+@media(max-width:420px){figure{grid-template-columns:1fr}table{font-size:14px}}
+@media print{body,header,article,:root{color:#132849;background:white;font-size:10.5pt}header p,header span{color:inherit}nav,footer{display:none}main,header>div,article{display:block;padding:0;border:0}article{margin-top:20px}li,tr,figure,aside{break-inside:avoid}h2,h3{break-after:avoid}h1{font-size:24pt}*{print-color-adjust:exact}}
+</style>
+</head>
+<body id="top">
+<header><div><b>PixelLab <span>图像实验室　/　2.0.0</span></b>
+<h1>从第一张照片到像素演算</h1>
+<p>使用手册　·　单图编辑、批量处理与互动实验　·　可离线阅读和打印</p></div></header>
+<main>
+<nav aria-label="章节">
+<a href="#start">01　第一次编辑</a><a href="#batch">02　批量与流程</a><a href="#learn">03　像素与课程</a>
+<a href="#lab">04　探索实验室</a><a href="#controls">05　手势与按键</a><a href="#files">06　保存与排错</a><a href="#host">07　部署网站</a>
+</nav>
+<article>
+<section id="start"><h2><small>01</small>用山间湖泊试一次缩图</h2>
+<p>直接访问已部署的网站，或下载 <code>PixelLab-2.0.0-offline.html</code>，用桌面浏览器打开。先用自带的五张照片练习，也可导入、拖放或粘贴本机图片。</p>
+<ol><li>选中湖泊照片，拖动画面中间的分隔线。左边是导入时的原图，右边是处理后的图。按住眼睛图标可暂时查看原图。</li>
+<li>按 <kbd>/</kbd> 搜索“缩图”，选择<b>调整尺寸</b>。保留默认的 75%，确认预计输出从 1536 × 1024 变为 1152 × 768。画布上方的缩放百分比只改变观看大小。</li>
+<li>点击<b>应用效果</b>，再调整亮度或饱和度。要返回某一步，打开<b>操作历史</b>。</li>
+<li>点击<b>导出图片</b>，选择当前图片、核对尺寸，导出 PNG。重新打开下载的文件确认结果。</li></ol>
+<aside><b>留意预览状态。</b> 导出会计入有效预览。切换工具时，未修改的默认试用会丢弃，手动调过的参数会自动应用。不想留下当前效果，先点“取消预览”。切换图片会保留各自的编辑状态。</aside>
+</section>
+<section id="batch"><h2><small>02</small>给一组照片统一尺寸</h2>
+<p>同时导入几张照片，选一张调好缩放比例，点击<b>批量应用</b>，先看目标清单和各张图片的预计尺寸。</p>
+<table><tbody>
+<tr><th>追加最后一步</th><td>每张图保留各自的前序处理。适合只统一缩放或锐化。</td></tr>
+<tr><th>复制全部步骤</th><td>从每张目标原图重新执行同一套步骤，替换原有处理。适合同一组素材统一风格。</td></tr>
+<tr><th>撤销整批</th><td>结果不符合预期时，一次恢复这一批图片。导出到设备的文件不会被改写。</td></tr>
+</tbody></table>
+<p>在<b>批量管理</b>中挑选需要的图片，或者从导出窗口选择全部。多图会打包成 ZIP。取消导出后，工作台里的编辑仍在。</p>
+<h3>下次复用一条流程</h3>
+<p>打开<b>流程编排</b>，载入“Sobel 线稿”。依次查看灰度、高斯平滑、边缘检测。停用平滑节点，比较树梢周围的线条变化。核对范围后应用流程会替换所选图片的原步骤。</p>
+<p>保存本机模板便于重复使用。导出 JSON 可带走处理参数，图片和成品需要另存。涉及其他图片的融合操作，要留意窗口中的素材依赖提示。</p>
+</section>
+<section id="learn"><h2><small>03</small>看懂一个像素如何变化</h2>
+<h3>在自己的图片上找原因</h3>
+<p>选择<b>边缘检测 → Sobel → 学习模式</b>，点选天空和屋脊，观察周围九个像素的灰度和水平、垂直方向的加权结果。在均匀区域，正负权重的贡献相互抵消。屋脊两侧亮暗不同，梯度通常更大。</p>
+<p>切换到“标准样例”，逐格播放。将阈值从 192 改为 193，输出由 192 变成 0。这个例子可以检验恰好等于阈值时是否保留响应。标准样例不会改动你的图片。</p>
+<h3>从一节有目标的课程开始</h3>
+<p>打开<b>互动课程 → 像素与色彩 → 让落日变成灰色</b>。把强度从 25% 缓慢调到 100%，观察太阳的三个通道逐渐接近。</p>
+<figure>
+<div><b>输入　·　落日取样点</b><span>R<i style="--value:86.27%"></i>220</span><span>G<i style="--value:31.37%"></i>80</span><span>B<i style="--value:15.69%"></i>40</span></div>
+<div style="--value:45.88%"><b>输出　·　完全灰度</b><span>R<i></i>117</span><span>G<i></i>117</span><span>B<i></i>117</span></div>
+<figcaption>灰度值取 0.299 × 220 + 0.587 × 80 + 0.114 × 40 的四舍五入结果。三个通道都取 117，颜色就变成灰色。每条色带的满刻度为 255。</figcaption>
+</figure>
+<p>点击<b>验证结果</b>后完成理解自测，两项都通过才会记录完成。可以写下笔记，下载带输入图和结果图的 HTML 实验报告。选择“在工作台继续”会新建练习图，便于换一组参数验证猜想。</p>
+</section>
+<section id="lab"><h2><small>04</small>六个值得动手的对照实验</h2>
+<table><tbody>
+<tr><th>卷积实验室</th><td>比较恒等核与高斯核。点一个亮斑，跟随滑窗逐格乘加，观察中心亮度如何分给邻域。</td></tr>
+<tr><th>频域实验室</th><td>搜索 FFT，新建条纹图。切换低通与高通，观察粗竖纹、细横纹分别由哪些频点决定。</td></tr>
+<tr><th>计算机视觉</th><td>用“霍夫圆”新建几何实验图，提高最小半径，查看圆心投票图和检测到的圆数。试试将测量表导出为 CSV。</td></tr>
+<tr><th>透视校正</th><td>新建练习，拖动四个角对齐纸张边缘。在学习模式中追踪校正后的点来自原图的什么位置。</td></tr>
+<tr><th>A/B 方案对比</th><td>在“调整尺寸”里对照同参数的最近邻与双三次。放大斜边，切换差异图。输出尺寸一致且每图不超过 4,194,304 像素时可导出差异 PNG 和指标 CSV。</td></tr>
+<tr><th>3D 实验室</th><td>旋转模型并点选三角形，切换法线、UV 与深度。用当前图片作纹理，比较透视和正交投影。可将 1080 × 720 的渲染结果加入工作台。</td></tr>
+</tbody></table>
+</section>
+<section id="controls"><h2><small>05</small>手势与按键</h2>
+<p>手机上点放大镜查找工具。常规竖屏编辑可切换参数、演算和直方图，在下面滚动参数时保留画布。较矮的窗口与卷积、频谱等大型面板允许整页滚动。两指开合缩放，放大后单指平移，轻点百分比切换原始尺寸与适应画布。</p>
+<table><tbody>
+<tr><th>查找入口</th><td><kbd>/</kbd> 或 <kbd>Ctrl / ⌘ + K</kbd>，上下键选择，回车进入。问号打开指南。</td></tr>
+<tr><th>切换图片</th><td><kbd>[</kbd> 上一张，<kbd>]</kbd> 下一张。<kbd>F</kbd> 切换专注视图。</td></tr>
+<tr><th>查看细节</th><td>滚轮缩放。聚焦画布后，<kbd>+</kbd> 和 <kbd>−</kbd> 调整倍率，<kbd>0</kbd> 适应画布，空格暂看原图。</td></tr>
+<tr><th>逐点演算</th><td>聚焦画布后，方向键在常规状态平移，学习模式下移动取样点。按住 Shift 每次跨 10 个像素。</td></tr>
+<tr><th>撤销与重做</th><td><kbd>Ctrl / ⌘ + Z</kbd> 撤销，按住 Shift 再执行同一组合键可重做。</td></tr>
+</tbody></table>
+</section>
+<section id="files"><h2><small>06</small>保存、容量与排错</h2>
+<aside><b>刷新或关闭前先导出。</b> 图片和操作历史只保留在当前页面。课程记录、笔记和主动保存的模板使用当前浏览器的本地存储。换设备、清除站点数据或移动离线文件后，可能无法继续读取。请分别备份报告和流程。</aside>
+<ul>
+<li><b>图片打不开</b>　JPEG、PNG、WebP、BMP、AVIF 的支持取决于浏览器。遇到不支持的格式，可以先转成 PNG。单边最多 8192 像素，每步最多 16,777,216 像素，超限原图需先在外部缩小。</li>
+<li><b>导出后透明处变白</b>　需要透明背景时选 PNG。JPEG 会填白，重新编码不会保留原始 EXIF 与动画帧。</li>
+<li><b>操作卡顿或提示超限</b>　4096 × 4096 的一张 RGBA 画布约占 64 MiB，计算还需额外副本。先缩小尺寸，分组导出。频域网格及 Canny、霍夫、连通域和轮廓分析另有 4,194,304 点或像素限制。</li>
+<li><b>打开离线版只看见文字或空白</b>　保存完整 HTML 后用独立浏览器打开。部分内置预览器限制脚本、本地存储或下载，遇到限制可改用静态网站版。</li>
+</ul>
+</section>
+<section id="host"><h2><small>07</small>在轻量云服务器上部署</h2>
+<ol>
+<li>在现有 Nginx 或宝塔中新建静态站点，或准备一个空的子目录。更新前先备份旧站点。</li>
+<li>解压 <code>PixelLab-2.0.0-static.zip</code>，将解压出的文件和 <code>assets/</code> 原样放入站点根目录。首页为 <code>index.html</code>。源码包、压缩包和测试文件留在公开目录之外。</li>
+<li>访问站点，确认五张样图正常，搜索 FFT 能打开频域工具。用两张照片试一次 ZIP 导出。子目录 URL 末尾保留斜线。</li>
+</ol>
+<p>计算由访问者的浏览器承担，服务器只分发静态文件。无需数据库、API 密钥或图像处理后端。脚本安装、Nginx 示例、升级与回退步骤见源码包内的 <code>docs/DEPLOY.md</code>。</p>
+</section>
+</article>
+</main>
+<footer><a href="#top">回到开头 ↑</a>　　PixelLab 2.0.0　·　MIT　·　2026.12.25</footer>
+</body>
+</html>

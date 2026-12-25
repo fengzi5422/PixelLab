@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; worker-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#f6f8fc"><meta name="color-scheme" content="light"><meta name="application-name" content="PixelLab"><title>PixelLab · 图像实验室</title><meta name="description" content="在浏览器中编辑、批量处理和导出图片，互动探索每个像素的计算原理。">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="icons.js"></script>
+<script defer src="frequency.js"></script>
+<script defer src="vision.js"></script>
+<script defer src="graphics.js"></script>
+<script defer src="compare.js"></script>
+<script defer src="scene.js"></script>
+<script defer src="render3d.js"></script>
+<script defer src="engine.js"></script>
+<script defer src="tools.js"></script>
+<script defer src="state.js"></script>
+<script defer src="recipe.js"></script>
+<script defer src="lesson.js"></script>
+<script defer src="kernel.js"></script>
+<script defer src="spectrum.js"></script>
+<script defer src="vision-ui.js"></script>
+<script defer src="graphics-ui.js"></script>
+<script defer src="app.js"></script>
+<script defer src="history.js"></script>
+<script defer src="batch.js"></script>
+<script defer src="compare-ui.js"></script>
+<script defer src="flow.js"></script>
+<script defer src="scene-ui.js"></script>
+<script defer src="courses.js"></script>
+<script defer src="course-lab.js"></script>
+<script defer src="academy.js"></script>
+<script defer src="studio.js"></script>
+<script defer src="start.js"></script>
+</head><body>
+<header>
+<div class="brand"><img src="assets/mark.svg" alt="">PixelLab<small>2.0</small></div><nav aria-label="工作区">
+<button id="work" aria-pressed="true" class="active"><i data-i="layout"></i>工作台</button>
+<button id="learn" aria-pressed="false"><i data-i="cap"></i>学习模式</button>
+<button id="academyOpen" aria-label="互动课程 · 学习中心" aria-haspopup="dialog" title="学习中心" disabled><i data-i="book"></i><span>互动</span>课程</button>
+<button id="flow" disabled aria-label="流程编排" aria-haspopup="dialog"><i data-i="flow"></i>流程<span>编排</span></button>
+<button id="spaceOpen" aria-label="三维实验室" title="三维实验室" aria-haspopup="dialog" disabled><i data-i="emboss"></i>3D<span>实验室</span></button></nav>
+<div class="grow"></div>
+<button class="icon" title="使用指南" id="help"><i data-i="help"></i></button><em></em>
+<button class="btn" id="import"><i data-i="upload"></i>导入<span>图片</span></button>
+<button class="btn blue" id="export"><i data-i="download"></i>导出<span>图片</span></button>
+<input id="files" hidden multiple type="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/avif"></header>
+<main>
+<aside id="library">
+<div class="heading"><b>工具箱</b>
+<button class="icon" id="collapse" title="收起工具箱"><i data-i="sidebar"></i></button></div>
+<button id="finder" aria-haspopup="dialog" aria-label="搜索工具和课程" aria-keyshortcuts="Control+k Meta+k /" title="搜索工具和课程"><i data-i="search"></i><span>搜索工具和课程</span><kbd>/</kbd></button>
+<div id="tools"></div>
+<button aria-label="操作历史" id="history" title="操作历史"><i data-i="history"></i><span>操作历史</span><span class="grow"></span><i data-i="chev"></i></button></aside>
+<div id="middle">
+<div id="toolbar">
+<button class="icon" id="undo" title="撤销"><i data-i="undo"></i></button>
+<button class="icon" id="redo" title="重做"><i data-i="redo"></i></button><em></em>
+<div class="viewMenu">
+<button id="compare" class="active"><i data-i="split"></i>滑动对比<i data-i="down"></i></button>
+<div id="choices" hidden></div></div>
+<button id="abOpen" title="方案对比" aria-label="方案对比" aria-haspopup="dialog" disabled>A/B<span>方案对比</span></button>
+<button class="icon" title="按住查看原图" id="hold"><i data-i="eye"></i></button>
+<div class="grow"></div>
+<button class="icon" title="缩小" id="minus"><i data-i="minus"></i></button>
+<button id="zoom" title="原始尺寸">100%</button>
+<button class="icon" title="放大" id="plus"><i data-i="plus"></i></button><em></em>
+<button class="icon" id="fit" title="适应画布"><i data-i="fit"></i></button>
+<button class="icon" id="focus" title="专注视图"><i data-i="expand"></i></button></div>
+<div id="surface">
+<div id="viewport">
+<div id="frame" hidden role="group" aria-label="编辑画布" aria-describedby="canvasKeys" tabindex="0"><span class="srOnly" id="canvasKeys">加减键缩放。方向键平移。0 适应画布。学习模式下方向键移动取样点，按住 Shift 跨十个像素。</span><canvas id="output"></canvas><svg id="geoGrid" aria-hidden="true" hidden></svg><canvas id="before"></canvas><span id="ol" class="tag">原图</span><span id="al" class="tag">处理后</span>
+<div id="slider" role="slider" aria-label="原图占比" aria-valuemin="0" aria-valuemax="100" tabindex="0">
+<div><i data-i="arrows"></i></div></div>
+<div id="point" hidden></div>
+<div id="box" hidden></div></div>
+<button id="empty" hidden><i data-i="image"></i><b>拖入图片，或点击导入</b><small>支持一次选择多张图片</small></button>
+<button id="restore" hidden>载入示例图片</button>
+<div id="hint" role="note" hidden>点击画面取样，查看像素计算</div>
+<div id="busy" role="status" hidden>正在更新预览…</div></div>
+<div id="journal" hidden><span></span>
+<button id="unbatch">撤销整批</button></div>
+<div id="meta"><i data-i="image"></i><span id="filename"></span><i></i><span id="size"></span><i></i><span id="bytes"></span>
+<div class="grow"></div><span id="rgb"></span></div></div>
+<section id="cvLab" aria-label="视觉分析" hidden></section>
+<section id="spectrum" aria-label="频域实验室" hidden></section>
+<section id="convLab" hidden aria-label="卷积滑窗演算"></section>
+<section id="tray">
+<div class="strip"><b>图片列表</b><span id="count">0</span><div class="imageStepper" hidden><button id="prevPic" title="上一张  [" aria-label="上一张"><i data-i="chev"></i></button><span id="picPosition"></span><button id="nextPic" title="下一张  ]" aria-label="下一张"><i data-i="chev"></i></button></div><span class="grow"></span>
+<button id="manage"><i data-i="checks"></i>批量管理</button><em></em>
+<button id="fold" class="icon" title="折叠图片列表"><i data-i="down"></i></button></div>
+<div id="thumbs" aria-label="原图列表"></div></section>
+</div>
+<aside id="inspector">
+<div class="heading"><b id="title">基础调整</b>
+<button id="reset"><i data-i="reset"></i>取消预览</button></div>
+<section id="editStatus" hidden>
+<div><span id="draftState" role="status"></span>
+<button id="viewHistory"></button></div><small id="draftInfo"></small></section>
+<div id="mobileSections" hidden><button id="mobileEdit" aria-controls="params">参数</button><button id="mobileLearn" aria-controls="lesson">演算</button><button id="mobileHist" aria-controls="hist">直方图</button></div>
+<div id="scroll">
+<button id="courseLink" hidden aria-haspopup="dialog"></button>
+<section id="lesson" hidden></section>
+<section id="hist">
+<div class="row"><b>直方图</b>
+<div class="select"><select id="channel" aria-label="直方图通道"><option>RGB</option><option>亮度</option><option>R</option><option>G</option><option>B</option></select><i data-i="down"></i></div></div>
+<canvas id="chart" width="600" height="220" title="纵轴为像素数，按 1 至 254 色阶的峰值适配，端点超出时截顶"></canvas>
+<div id="axis"><span>0</span><span>64</span><span>128</span><span>192</span><span>255</span></div></section>
+<section id="params"></section></div>
+<div class="actions">
+<button class="btn" id="batch"><i data-i="layers"></i>批量应用</button>
+<button class="btn blue" id="apply"><i data-i="check"></i>应用效果</button></div>
+</aside></main>
+<dialog id="searchModal" aria-label="搜索工具和课程"></dialog>
+<div id="drop" hidden>松开以添加图片</div><dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
